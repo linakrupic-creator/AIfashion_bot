@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=64.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]  # Search current directory
+include = ["app*", "core*", "handlers*", "models*", "services*"]
+
+[project]
+name = "fashion_bot"
+version = "0.1.0"
+authors = [{name = "FATIHA MARAOUI"}]
+description = "Fashion recommendation bot"
+dependencies = [
+    "python-telegram-bot>=20.0",
+    "requests>=2.28.0",
+    "python-dotenv>=0.21.0"
+]
+
+[project.scripts]
+fashion-bot = "app.main:start_bot"  
